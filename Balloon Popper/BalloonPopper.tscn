@@ -1,0 +1,58 @@
+[gd_scene load_steps=4 format=3 uid="uid://crymq0oi1d5fp"]
+
+[ext_resource type="Script" path="res://Balloon Popper/BalloonManager.gd" id="1_kbjhh"]
+[ext_resource type="PackedScene" uid="uid://bbjv1ss7didyy" path="res://Balloon Popper/Balloon.tscn" id="2_8sh0d"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_x7oui"]
+font_size = 50
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 6
+shadow_color = Color(0.344076, 0.344076, 0.344076, 0)
+shadow_offset = Vector2(2, 4)
+
+[node name="Node3D" type="Node3D" node_paths=PackedStringArray("ScoreText")]
+script = ExtResource("1_kbjhh")
+ScoreText = NodePath("ScoreDisplayer")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.0033)
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D"]
+transform = Transform3D(0.840282, 0.371194, -0.395146, -0.00110845, 0.730026, 0.683418, 0.542148, -0.573826, 0.61384, 0, 2.29369, -1.79466)
+
+[node name="Balloons" type="Node3D" parent="."]
+
+[node name="Balloon" parent="Balloons" instance=ExtResource("2_8sh0d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.10579, 0, -0.470513)
+ClicksToPop = 6
+ScoreToGive = 2.0
+
+[node name="Balloon2" parent="Balloons" instance=ExtResource("2_8sh0d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.156842, 0, -1.11837)
+
+[node name="Balloon3" parent="Balloons" instance=ExtResource("2_8sh0d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.87254, 0, -0.205042)
+
+[node name="Balloon4" parent="Balloons" instance=ExtResource("2_8sh0d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.09991, 1.36856, 0.527728)
+
+[node name="Balloon5" parent="Balloons" instance=ExtResource("2_8sh0d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.863162, 1.10792, 0.403431)
+
+[node name="ScoreDisplayer" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Score: "
+label_settings = SubResource("LabelSettings_x7oui")
+
+[node name="MenuButton" type="Button" parent="."]
+offset_left = 1.0
+offset_top = 69.0
+offset_right = 54.0
+offset_bottom = 100.0
+text = "Menu
+"
+
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

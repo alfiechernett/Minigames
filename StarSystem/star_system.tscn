@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://daxyl8gc7mt6u"]
+
+[ext_resource type="Script" path="res://StarSystem/star_system.gd" id="1_kksq6"]
+[ext_resource type="PackedScene" uid="uid://dxifq468cdn88" path="res://StarSystem/star.tscn" id="2_4o1uj"]
+
+[node name="Star_System" type="Node2D"]
+script = ExtResource("1_kksq6")
+star_amount = 520
+
+[node name="Star" parent="." instance=ExtResource("2_4o1uj")]
+position = Vector2(-2, 309)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-3, 3)
+
+[node name="MenuButton" type="Button" parent="."]
+offset_left = -578.0
+offset_top = -320.0
+offset_right = -525.0
+offset_bottom = -289.0
+text = "Menu"
+
+[connection signal="pressed" from="MenuButton" to="." method="_on_button_pressed"]

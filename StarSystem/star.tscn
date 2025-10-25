@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxifq468cdn88"]
+
+[ext_resource type="Texture2D" uid="uid://bv66eiidfwnm1" path="res://StarSystem/Star.png" id="1_s05ua"]
+
+[node name="Star" type="Sprite2D"]
+texture = ExtResource("1_s05ua")

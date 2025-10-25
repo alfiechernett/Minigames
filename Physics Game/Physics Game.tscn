@@ -1,0 +1,180 @@
+[gd_scene load_steps=8 format=3 uid="uid://c6vvlwtj3qyc7"]
+
+[ext_resource type="Texture2D" uid="uid://bvhllku0pk2o4" path="res://Physics Game/PhysicsCharacter.png" id="1_cmg83"]
+[ext_resource type="Script" path="res://Physics Game/physics_game.gd" id="1_qbp7f"]
+[ext_resource type="Script" path="res://Physics Game/PlayerControlPhysics.gd" id="1_w5guy"]
+[ext_resource type="Script" path="res://Physics Game/CrateMaker.gd" id="3_dak60"]
+[ext_resource type="PackedScene" uid="uid://d4dssu5x4dt7s" path="res://Physics Game/crate.tscn" id="3_ycysc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oup8k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjd35"]
+size = Vector2(576, 20)
+
+[node name="PhysicsGame" type="Node2D"]
+script = ExtResource("1_qbp7f")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+
+[node name="Player" type="RigidBody2D" parent="."]
+mass = 4.0
+gravity_scale = 0.5
+linear_damp_mode = 1
+linear_damp = 1.5
+script = ExtResource("1_w5guy")
+
+[node name="PhysicsCharacter" type="Sprite2D" parent="Player"]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_cmg83")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_oup8k")
+
+[node name="WALLS" type="Node2D" parent="."]
+
+[node name="Floor" type="RigidBody2D" parent="WALLS"]
+position = Vector2(0, 165)
+gravity_scale = 0.0
+freeze = true
+linear_damp = 100.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WALLS/Floor"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_jjd35")
+
+[node name="Roof" type="RigidBody2D" parent="WALLS"]
+position = Vector2(0, -162)
+gravity_scale = 0.0
+freeze = true
+linear_damp = 100.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WALLS/Roof"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_jjd35")
+
+[node name="Left Wall" type="RigidBody2D" parent="WALLS"]
+position = Vector2(-299, -2)
+rotation = 1.5708
+gravity_scale = 0.0
+freeze = true
+linear_damp = 100.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WALLS/Left Wall"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_jjd35")
+
+[node name="Right Wall" type="RigidBody2D" parent="WALLS"]
+position = Vector2(297, -2)
+rotation = 1.5708
+gravity_scale = 0.0
+freeze = true
+linear_damp = 100.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WALLS/Right Wall"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_jjd35")
+
+[node name="Crates" type="Node2D" parent="."]
+script = ExtResource("3_dak60")
+
+[node name="Crate" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(9, 36)
+
+[node name="Crate2" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-231, 23)
+
+[node name="Crate3" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-160, 7)
+
+[node name="Crate4" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-146, -91)
+
+[node name="Crate5" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(128, -25)
+
+[node name="Crate6" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(249, 119)
+
+[node name="Crate7" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(203, -76)
+
+[node name="Crate8" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(25, -92)
+
+[node name="Crate9" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-66, -76)
+
+[node name="Crate10" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-138, -37)
+
+[node name="Crate11" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-226, -69)
+
+[node name="Crate12" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-41, 88)
+
+[node name="Crate13" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(62, -101)
+
+[node name="Crate14" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(183, 43)
+
+[node name="Crate15" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(227, -7)
+
+[node name="Crate16" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-97, -120)
+
+[node name="Crate17" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-87, -7)
+rotation = 0.555731
+
+[node name="Crate18" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-95, 45)
+rotation = 0.555731
+
+[node name="Crate19" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-221, -42)
+rotation = 0.555731
+
+[node name="Crate20" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-207, -140)
+rotation = 0.555731
+
+[node name="Crate21" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(67, -74)
+rotation = 0.555731
+
+[node name="Crate22" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(188, 70)
+rotation = 0.555731
+
+[node name="Crate23" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(142, -125)
+rotation = 0.555731
+
+[node name="Crate24" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-36, -141)
+rotation = 0.555731
+
+[node name="Crate25" parent="Crates" instance=ExtResource("3_ycysc")]
+position = Vector2(-64, 31)
+
+[node name="MenuButton" type="Button" parent="."]
+offset_left = -287.0
+offset_top = -154.0
+offset_right = -234.0
+offset_bottom = -123.0
+text = "Menu"
+
+[node name="Label" type="Label" parent="."]
+offset_left = -286.0
+offset_top = -122.0
+offset_right = -101.0
+offset_bottom = -73.0
+scale = Vector2(0.351596, 0.425227)
+text = "C makes a new crate 
+G turns gravity on or off"
+
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_pressed"]

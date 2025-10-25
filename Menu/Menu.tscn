@@ -1,0 +1,52 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3xmfr41on1js"]
+
+[ext_resource type="Script" path="res://Menu/menu.gd" id="1_6eg1b"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6eg1b")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.5
+offset_top = -85.5
+offset_right = 61.5
+offset_bottom = 85.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BalloonPopperButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "BalloonPopper"
+
+[node name="PhysicsGameButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Physics"
+
+[node name="SkiCourseButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "SkiCourse"
+
+[node name="StarSystemButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "StarSystem"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/BalloonPopperButton" to="." method="_on_balloon_popper_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/PhysicsGameButton" to="." method="_on_physics_game_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/SkiCourseButton" to="." method="_on_ski_course_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/StarSystemButton" to="." method="_on_star_system_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

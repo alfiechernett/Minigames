@@ -1,0 +1,223 @@
+[gd_scene load_steps=18 format=3 uid="uid://k36jak37ijt7"]
+
+[ext_resource type="Script" path="res://Ski Course/player.gd" id="1_hnsit"]
+[ext_resource type="Script" path="res://Ski Course/ski_course.gd" id="1_mdqua"]
+[ext_resource type="Material" uid="uid://c3gmiq6aopl8y" path="res://Ski Course/Plastic.tres" id="1_xkplj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_s5l5u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r34n0"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_eugra"]
+friction = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vo432"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6tkf"]
+albedo_color = Color(0.305882, 0.647059, 1, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f3ha4"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6v33o"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_hy78l"]
+
+[sub_resource type="Environment" id="Environment_otxac"]
+background_mode = 1
+background_color = Color(9.62615e-08, 0.664784, 0.667808, 1)
+background_energy_multiplier = 0.68
+ambient_light_color = Color(0, 0, 0.729412, 1)
+fog_light_energy = 0.81
+fog_sun_scatter = 0.5
+fog_density = 0.4942
+fog_sky_affect = 0.137
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.1
+volumetric_fog_emission_energy = 2.0
+volumetric_fog_length = 85.56
+volumetric_fog_sky_affect = 0.758
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_10fpd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7gale"]
+albedo_color = Color(0.390223, 0.277815, 0.156642, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qi8cr"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_f0uib"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r5rbk"]
+albedo_color = Color(1.03481e-06, 0.720339, 1.54018e-06, 1)
+
+[node name="SkiCourse" type="Node3D"]
+script = ExtResource("1_mdqua")
+
+[node name="StaticBody3D(slope)" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.993101, 0.11726, 0, -0.11726, 0.993101, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D(slope)"]
+transform = Transform3D(12, 0, 0, 0, 0.984808, 11.1135, 0, -0.173648, 63.0277, -0.092453, 0.189856, 0.068091)
+mesh = SubResource("BoxMesh_s5l5u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D(slope)"]
+transform = Transform3D(12, 0, 0, 0, 0.984808, 11.1135, 0, -0.173648, 63.0277, 0, 0, 0)
+shape = SubResource("BoxShape3D_r34n0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.179468, 0.553493, -0.813287, 0.11927, 0.832854, 0.54049, 0.976507, 7.62983e-09, -0.215485, -6.50437, 4.75831, 0)
+shadow_enabled = true
+
+[node name="player" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.438138, 9.78078, 27.759)
+mass = 2.82
+physics_material_override = SubResource("PhysicsMaterial_eugra")
+contact_monitor = true
+max_contacts_reported = 3
+script = ExtResource("1_hnsit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0.0107841, 0.0268278, -0.0106497)
+mesh = SubResource("CylinderMesh_vo432")
+surface_material_override/0 = SubResource("StandardMaterial3D_d6tkf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_f3ha4")
+
+[node name="hat" type="Node3D" parent="player"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="player/hat"]
+transform = Transform3D(0.8, 0, 0, 0, 0.05, 0, 0, 0, 0.8, 0, 0.567652, 0)
+mesh = SubResource("CylinderMesh_6v33o")
+surface_material_override/0 = ExtResource("1_xkplj")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="player/hat"]
+transform = Transform3D(0.6, 0, 0, 0, 0.5, 0, 0, 0, 0.6, 0, 0.588064, 0)
+mesh = SubResource("SphereMesh_hy78l")
+surface_material_override/0 = ExtResource("1_xkplj")
+
+[node name="Camera3D" type="Camera3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 0.902119, 0.431488, 0, -0.431488, 0.902119, 0.11328, 5.78108, 14.5594)
+fov = 37.8493
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_otxac")
+
+[node name="trees" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4042, 9.56741, 21.8532)
+
+[node name="tree2" type="StaticBody3D" parent="trees" groups=["tree"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5858, -10.8669, -33.5066)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="trees/tree2"]
+transform = Transform3D(0.999391, 0, 0.0348995, 0, 2, 0, -0.0348995, 0, 0.999391, 0, 0, 0)
+mesh = SubResource("CylinderMesh_10fpd")
+surface_material_override/0 = SubResource("StandardMaterial3D_7gale")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trees/tree2"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_qi8cr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="trees/tree2"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.7457, 0)
+mesh = SubResource("SphereMesh_f0uib")
+surface_material_override/0 = SubResource("StandardMaterial3D_r5rbk")
+
+[node name="tree3" type="StaticBody3D" parent="trees" groups=["tree"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8663, -2.60094, -7.13623)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="trees/tree3"]
+transform = Transform3D(0.999391, 0, 0.0348995, 0, 2, 0, -0.0348995, 0, 0.999391, 0, 0, 0)
+mesh = SubResource("CylinderMesh_10fpd")
+skeleton = NodePath("../../tree3")
+surface_material_override/0 = SubResource("StandardMaterial3D_7gale")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trees/tree3"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_qi8cr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="trees/tree3"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.7457, 0)
+mesh = SubResource("SphereMesh_f0uib")
+skeleton = NodePath("../../tree3")
+surface_material_override/0 = SubResource("StandardMaterial3D_r5rbk")
+
+[node name="tree" type="StaticBody3D" parent="trees" groups=["tree"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.7326, -5.20188, -14.2725)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="trees/tree"]
+transform = Transform3D(0.999391, 0, 0.0348995, 0, 2, 0, -0.0348995, 0, 0.999391, 0, 0, 0)
+mesh = SubResource("CylinderMesh_10fpd")
+surface_material_override/0 = SubResource("StandardMaterial3D_7gale")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trees/tree"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_qi8cr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="trees/tree"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.7457, 0)
+mesh = SubResource("SphereMesh_f0uib")
+surface_material_override/0 = SubResource("StandardMaterial3D_r5rbk")
+
+[node name="tree4" type="StaticBody3D" parent="trees" groups=["tree"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4042, -6.9553, -21.8532)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="trees/tree4"]
+transform = Transform3D(0.999391, 0, 0.0348995, 0, 2, 0, -0.0348995, 0, 0.999391, 0, 0, 0)
+mesh = SubResource("CylinderMesh_10fpd")
+skeleton = NodePath("../../tree4")
+surface_material_override/0 = SubResource("StandardMaterial3D_7gale")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trees/tree4"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_qi8cr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="trees/tree4"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.7457, 0)
+mesh = SubResource("SphereMesh_f0uib")
+skeleton = NodePath("../../tree4")
+surface_material_override/0 = SubResource("StandardMaterial3D_r5rbk")
+
+[node name="tree5" type="StaticBody3D" parent="trees" groups=["tree"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.65879, -10.1887, -30.3686)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="trees/tree5"]
+transform = Transform3D(0.999391, 0, 0.0348995, 0, 2, 0, -0.0348995, 0, 0.999391, 0, 0, 0)
+mesh = SubResource("CylinderMesh_10fpd")
+surface_material_override/0 = SubResource("StandardMaterial3D_7gale")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trees/tree5"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_qi8cr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="trees/tree5"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.7457, 0)
+mesh = SubResource("SphereMesh_f0uib")
+surface_material_override/0 = SubResource("StandardMaterial3D_r5rbk")
+
+[node name="tree6" type="StaticBody3D" parent="trees" groups=["tree"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.7864, -14.5311, -44.2948)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="trees/tree6"]
+transform = Transform3D(0.999391, 0, 0.0348995, 0, 2, 0, -0.0348995, 0, 0.999391, 0, 0, 0)
+mesh = SubResource("CylinderMesh_10fpd")
+skeleton = NodePath("../../tree6")
+surface_material_override/0 = SubResource("StandardMaterial3D_7gale")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trees/tree6"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_qi8cr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="trees/tree6"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.7457, 0)
+mesh = SubResource("SphereMesh_f0uib")
+skeleton = NodePath("../../tree6")
+surface_material_override/0 = SubResource("StandardMaterial3D_r5rbk")
+
+[node name="MenuButton" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Menu"
+
+[connection signal="body_entered" from="player" to="player" method="_on_body_entered"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_pressed"]
